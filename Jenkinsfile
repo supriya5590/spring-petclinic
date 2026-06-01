@@ -30,13 +30,13 @@ pipeline {
                 ]]) {
                     script {
                         // 1. Authenticate Docker with AWS ECR
-                        sh "aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${ECR_REGISTRY}"
+                        bat "aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${ECR_REGISTRY}"
                         
                         // 2. Build the Docker image using the Dockerfile
-                        sh "docker build -t ${IMAGE_TAG} ."
+                        bat "docker build -t ${IMAGE_TAG} ."
                         
                         // 3. Push the image to AWS ECR
-                        sh "docker push ${IMAGE_TAG}"
+                        bat "docker push ${IMAGE_TAG}"
                     }
                 }
             }
@@ -50,7 +50,7 @@ pipeline {
                 ]]) {
                     script {
                         // Force ECS to pull the latest image and restart the tasks
-                        sh """
+                        bat """
                         aws ecs update-service \
                             --cluster ${ECS_CLUSTER_NAME} \
                             --service ${ECS_SERVICE_NAME} \
@@ -66,7 +66,7 @@ pipeline {
     post {
         always {
             // Clean up workspace images to prevent Jenkins disk space issues
-            sh "docker rmi ${IMAGE_TAG} || true"
+            bat "docker rmi ${IMAGE_TAG} || true"
         }
     }
 }
