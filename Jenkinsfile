@@ -21,6 +21,12 @@ pipeline {
             }
         }
 
+        stage('Build Jar') {
+    steps {
+        bat 'mvn clean package -DskipTests'
+    }
+}
+
         stage('Build & Push to ECR') {
             steps {
                 // Securely inject AWS credentials configured in Jenkins
