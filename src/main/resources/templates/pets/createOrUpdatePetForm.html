@@ -20,6 +20,9 @@
       <input th:replace="~{fragments/inputField :: input ('Name', 'name', 'text')}" />
       <input th:replace="~{fragments/inputField :: input ('Birth Date', 'birthDate', 'date')}" />
       <input th:replace="~{fragments/selectField :: select ('Type', 'type', ${types})}" />
+      <input th:replace="~{fragments/inputField :: input ('Pet Temperament', 'petattributes.temperament', 'text')}" />
+      <input th:replace="~{fragments/inputField :: input ('Pet Weight', 'petattributes.weight', 'text')}" />
+      <input th:replace="~{fragments/inputField :: input ('Pet Length', 'petattributes.length', 'text')}" />
     </div>
     <div class="form-group">
       <div class="col-sm-offset-2 col-sm-10">
