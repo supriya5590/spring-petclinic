@@ -30,6 +30,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 
@@ -53,6 +54,10 @@ public class Pet extends NamedEntity {
 	@JoinColumn(name = "type_id")
 	private PetType type;
 
+	@OneToOne(cascade = CascadeType.ALL)
+	@JoinColumn(name = "attribute_id")
+	private PetAttributesDetails petattributes;
+
 	@OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
 	@JoinColumn(name = "pet_id")
 	@OrderBy("date ASC")
@@ -68,6 +73,14 @@ public class Pet extends NamedEntity {
 
 	public PetType getType() {
 		return this.type;
+	}
+
+	public PetAttributesDetails getPetattributes() {
+		return petattributes;
+	}
+
+	public void setPetattributes(PetAttributesDetails petattributes) {
+		this.petattributes = petattributes;
 	}
 
 	public void setType(PetType type) {

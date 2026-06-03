@@ -20,6 +20,7 @@ import java.util.Collection;
 import java.util.Objects;
 import java.util.Optional;
 
+import org.springframework.samples.petclinic.model.PetAttributes;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.util.Assert;
@@ -53,14 +54,26 @@ class PetController {
 
 	private final PetTypeRepository types;
 
-	public PetController(OwnerRepository owners, PetTypeRepository types) {
+	private final PetAttributeRepository petrepo;
+
+	public PetController(OwnerRepository owners, PetTypeRepository types, PetAttributeRepository petrepo) {
+		super();
 		this.owners = owners;
 		this.types = types;
+		this.petrepo = petrepo;
 	}
 
 	@ModelAttribute("types")
 	public Collection<PetType> populatePetTypes() {
 		return this.types.findPetTypes();
+	}
+
+	@ModelAttribute("attributes")
+	public Collection<PetAttributesDetails> populatePetAttributes() {
+		Collection<PetAttributesDetails> a = this.petrepo.findPetAttributesDetails();
+		Optional<PetAttributesDetails> a1 = a.stream().findFirst();
+		a1.ifPresent((item) -> System.out.println("supriya:" + item.getId()));
+		return a;
 	}
 
 	@ModelAttribute("owner")
@@ -99,6 +112,7 @@ class PetController {
 	@GetMapping("/pets/new")
 	public String initCreationForm(Owner owner, ModelMap model) {
 		Pet pet = new Pet();
+		pet.setPetattributes(new PetAttributesDetails());
 		owner.addPet(pet);
 		return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
 	}
@@ -173,6 +187,7 @@ class PetController {
 			existingPet.setName(pet.getName());
 			existingPet.setBirthDate(pet.getBirthDate());
 			existingPet.setType(pet.getType());
+			existingPet.setPetattributes(pet.getPetattributes());
 		}
 		else {
 			owner.addPet(pet);
