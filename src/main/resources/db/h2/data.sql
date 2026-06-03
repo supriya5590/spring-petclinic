@@ -35,36 +35,36 @@ INSERT INTO owners VALUES (default, 'Carlos', 'Estaban', '2335 Independence La.'
 
 
 INSERT INTO pet_attributes (temperament, weight, length)
-VALUES ('Friendly', 10, 30);
+VALUES ('Friendly', '10', '30');
 
 INSERT INTO pet_attributes (temperament, weight, length)
-VALUES ('Calm', 12, 35);
+VALUES ('Calm', '12', '35');
 
 INSERT INTO pet_attributes (temperament, weight, length)
-VALUES ('Active', 8, 25);
+VALUES ('Active', '8', '25');
 
 INSERT INTO pet_attributes (temperament, weight, length)
-VALUES ('Aggressive', 15, 40);
+VALUES ('Aggressive', '15', '40');
 
 INSERT INTO pet_attributes (temperament, weight, length)
-VALUES ('Playful', 9, 28);
+VALUES ('Playful', '9', '28');
 INSERT INTO pet_attributes (temperament, weight, length)
-VALUES ('Friendly', 10, 30);
+VALUES ('Friendly', '10', '30');
 
 INSERT INTO pet_attributes (temperament, weight, length)
-VALUES ('Calm', 12, 35);
+VALUES ('Calm', '12', '35');
 
 INSERT INTO pet_attributes (temperament, weight, length)
-VALUES ('Active', 8, 25);
+VALUES ('Active', '8', '25');
 
 INSERT INTO pet_attributes (temperament, weight, length)
-VALUES ('Aggressive', 15, 40);
+VALUES ('Aggressive', '15','40');
 
 INSERT INTO pet_attributes (temperament, weight, length)
-VALUES ('Playful', 9, 28);
+VALUES ('Playful', '9', '28');
 
 INSERT INTO pet_attributes (temperament, weight, length)
-VALUES ('Lazy', 14, 45);
+VALUES ('Lazy', '14', '45');
 
 
 INSERT INTO pets VALUES (default, 'Leo', '2010-09-07', 1, 1,1);

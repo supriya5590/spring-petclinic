@@ -7,16 +7,16 @@ public class PetAttributes extends BaseEntity {
 
 	private String temperament;
 
-	private int weight;
+	private String weight;
 
-	private int length;
+	private String length;
 
 	public PetAttributes() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
 
-	public PetAttributes(String temperament, int weight, int length) {
+	public PetAttributes(String temperament, String weight, String length) {
 		super();
 		this.temperament = temperament;
 		this.weight = weight;
@@ -31,19 +31,19 @@ public class PetAttributes extends BaseEntity {
 		this.temperament = temperament;
 	}
 
-	public int getWeight() {
+	public String getWeight() {
 		return weight;
 	}
 
-	public void setWeight(int weight) {
+	public void setWeight(String weight) {
 		this.weight = weight;
 	}
 
-	public int getLength() {
+	public String getLength() {
 		return length;
 	}
 
-	public void setLength(int length) {
+	public void setLength(String length) {
 		this.length = length;
 	}
 
