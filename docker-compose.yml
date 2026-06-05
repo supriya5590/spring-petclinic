@@ -19,3 +19,10 @@ services:
       - POSTGRES_PASSWORD=petclinic
       - POSTGRES_USER=petclinic
       - POSTGRES_DB=petclinic
+      
+  redis:
+    container_name: redis
+    hostname: redis
+    image: redis:6.2
+    ports:
+    - 6379:6379

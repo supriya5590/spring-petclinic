@@ -20,6 +20,8 @@ import java.util.Collection;
 import java.util.Objects;
 import java.util.Optional;
 
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.samples.petclinic.model.PetAttributes;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
@@ -77,7 +79,9 @@ class PetController {
 	}
 
 	@ModelAttribute("owner")
+	@Cacheable(value = "owner", key = "#ownerId")
 	public Owner findOwner(@PathVariable("ownerId") int ownerId) {
+		System.out.println("Fetching from database");
 		Optional<Owner> optionalOwner = this.owners.findById(ownerId);
 		Owner owner = optionalOwner.orElseThrow(() -> new IllegalArgumentException(
 				"Owner not found with id: " + ownerId + ". Please ensure the ID is correct "));
@@ -85,6 +89,7 @@ class PetController {
 	}
 
 	@ModelAttribute("pet")
+	@Cacheable(value = "pet", key = "#petId")
 	public Pet findPet(@PathVariable("ownerId") int ownerId,
 			@PathVariable(name = "petId", required = false) Integer petId) {
 
@@ -95,6 +100,7 @@ class PetController {
 		Optional<Owner> optionalOwner = this.owners.findById(ownerId);
 		Owner owner = optionalOwner.orElseThrow(() -> new IllegalArgumentException(
 				"Owner not found with id: " + ownerId + ". Please ensure the ID is correct "));
+		System.out.println("Pet fetched from db");
 		return owner.getPet(petId);
 	}
 
@@ -146,6 +152,7 @@ class PetController {
 	}
 
 	@PostMapping("/pets/{petId}/edit")
+	@CachePut(value = "updatePet", key = "#owner")
 	public String processUpdateForm(Owner owner, @Valid Pet pet, BindingResult result,
 			RedirectAttributes redirectAttributes) {
 
@@ -178,6 +185,7 @@ class PetController {
 	 * @param owner The owner of the pet
 	 * @param pet The pet with updated details
 	 */
+
 	private void updatePetDetails(Owner owner, Pet pet) {
 		Integer id = pet.getId();
 		Assert.state(id != null, "'pet.getId()' must not be null");
@@ -192,6 +200,7 @@ class PetController {
 		else {
 			owner.addPet(pet);
 		}
+		System.out.println("Updated inside the db");
 		this.owners.save(owner);
 	}
 

@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -104,6 +105,7 @@ class OwnerController {
 		Page<Owner> ownersResults = findPaginatedForOwnersLastName(page, lastName);
 		if (ownersResults.isEmpty()) {
 			// no owners found
+			System.out.println("db hit");
 			result.rejectValue("lastName", "notFound", "not found");
 			return "owners/findOwners";
 		}
@@ -127,9 +129,11 @@ class OwnerController {
 		return "owners/ownersList";
 	}
 
+	@Cacheable(value = "owners", key = "(#lastname == null || #lastname.isEmpty() ? 'ALL' : #lastname) + '_' + #page")
 	private Page<Owner> findPaginatedForOwnersLastName(int page, String lastname) {
 		int pageSize = 5;
 		Pageable pageable = PageRequest.of(page - 1, pageSize);
+		System.out.println("DB Hit");
 		return owners.findByLastNameStartingWith(lastname, pageable);
 	}
 
